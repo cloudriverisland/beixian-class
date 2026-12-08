@@ -115,6 +115,10 @@ td.c b{color:var(--leaf)}
 .ans.on{display:block}
 .ans li{margin:0 0 8px;break-inside:avoid}
 .reveal{font:900 24px "Noto Sans TC",sans-serif;background:transparent;color:var(--leaf);border:3px solid var(--leaf);border-radius:14px;padding:10px 26px;cursor:pointer;margin-top:16px}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.nmc{background:var(--mist);border-radius:20px;padding:18px 22px}
+.nmc b{display:block;font-weight:900;font-size:34px;line-height:1.25;color:var(--ink)}
+.nmc span{font-size:22px;font-weight:700;color:#6d9a1a}
 /* chrome */
 #bar{position:fixed;left:0;bottom:0;height:6px;background:var(--leaf);transition:width .4s ease;z-index:5}
 #nav{position:fixed;right:18px;bottom:18px;display:flex;gap:10px;align-items:center;z-index:5}
@@ -134,11 +138,19 @@ td.c b{color:var(--leaf)}
 <div>
 <p class="kick">社群矩陣課程・第一堂</p>
 <h1>4 個主題號<br><span class="g">今天開好</span></h1>
-<p class="lead">一個主題一個人負責，每個號同時有 FB、IG、脆、TikTok。</p>
+<p class="lead">名字＝倍鮮＋你的暱稱，主題寫在簡介。<br>每個號同時有 FB、IG、脆、TikTok。</p>
 </div>
 <div class="mx" id="mx"></div>
 </div>
 <div class="hint">按 → 或空白鍵翻頁</div>
+</section>
+
+<section class="slide light">
+<img class="logo" src="logo.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">帳號取名</p>
+<h2>倍鮮＋誰誰誰，像個真人</h2>
+<div class="names" id="names"></div>
+<p class="lead" style="margin-top:24px">別叫「倍鮮讀書號」，太像官方，刷到的人懶得點。主題寫在簡介就好。</p>
 </section>
 
 <section class="slide">
@@ -158,7 +170,7 @@ td.c b{color:var(--leaf)}
 <h2>一個信箱，變出 4 個註冊地址</h2>
 <div class="fan">
 <div class="hub"><div class="ic"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#003d51" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="ad">doubled.social<br>@gmail.com</div><div class="sm">加上「+」的信，全部寄回這裡<br>不用再驗電話</div></div>
-<table><thead><tr><th>主題號</th><th>註冊信箱（IG、TikTok 都用這個，脆跟著 IG）</th></tr></thead><tbody id="mail"></tbody></table>
+<table><thead><tr><th>帳號</th><th>註冊信箱（IG、TikTok 都用這個，脆跟著 IG）</th></tr></thead><tbody id="mail"></tbody></table>
 </div>
 </section>
 
@@ -222,7 +234,7 @@ https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixia
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-human-voice/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-health-claims/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-codex-dispatch/SKILL.md
-我負責的是「倍鮮｜＿＿＿」號，主題是＿＿＿。讀完跟我說你記住了哪些重點。</pre></div>
+我的帳號叫「倍鮮＿＿＿」，主題是＿＿＿。讀完跟我說你記住了哪些重點。</pre></div>
 </section>
 
 <section class="slide">
@@ -262,9 +274,11 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plus=`<svg class="plus" viewBox="0 0 10 10"><path d="M3.6 0h2.8v3.6H10v2.8H6.4V10H3.6V6.4H0V3.6h3.6z" fill="#a7cf3e"/></svg>`;
 document.querySelectorAll('.slide:not(.light)').forEach(s=>s.insertAdjacentHTML('beforeend',plus));
-const topics=[["讀","讀書號","讀健康書、生活書","#0a5068"],["健","健康號","營養知識、怎麼吃","#6d9a1a"],["日","日常號","上班日常、開箱試吃","#d9752a"],["料","料理號","簡單食譜、吃什麼","#8a5bb5"]];
-$('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">倍鮮｜${esc(t[1])}</div><div class="ds">${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
-$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900">${esc(t[1])}</td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
+const topics=[["讀","讀書","讀健康書、生活書","#0a5068","小安"],["健","健康","營養知識、怎麼吃","#6d9a1a","阿健"],["日","日常","上班日常、開箱試吃","#d9752a","小美"],["料","料理","簡單食譜、吃什麼","#8a5bb5","阿德"]];
+$('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">倍鮮${esc(t[4])}</div><div class="ds">${esc(t[1])}｜${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
+$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900">倍鮮${esc(t[4])}<span style="font-weight:500;opacity:.7">（${esc(t[1])}）</span></td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
+const names=[["小安","讀書號"],["阿健","健康號"],["小美","日常號"],["阿德","料理號"],["Momo","運動號"],["小芸","媽媽育兒號"],["Kevin","上班族號"],["小胖","減脂便當號"],["阿姨","市場買菜號"],["Ivy","早餐號"],["阿凱","夜貓子號"],["小琪","旅遊吃吃號"]];
+$('#names').innerHTML=names.map(n=>`<div class="nmc"><b>倍鮮${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('');
 const daily=[["15","分鐘","滑內容","只看自己主題的，看完整支"],["10","個起","按讚","只按真的喜歡的"],["3","個起","收藏","好題材留著當參考"],["3","則起","留言","像真人隨手打一句，慢慢加到 10 則"],["5","個起","追蹤","同主題做得好的帳號"],["2","個詞","搜尋","用自己主題的關鍵字"]];
 $('#daily').innerHTML=daily.map(d=>`<div class="dy"><div class="n">${esc(d[0])}<small>${esc(d[1])}</small></div><div class="t">${esc(d[2])}</div><div class="s">${esc(d[3])}</div></div>`).join('');
 const days=[["1","開號","開號、填資料、互相追蹤，每個平台刷 15 分鐘","發任何東西"],["2","只看","每天固定動作，開始按讚、收藏","發文、留言"],["3","留言","開始留 2～3 則真人感留言","發影片"],["4","第一篇","發一張生活照或自我介紹","提產品、放連結"],["5","短片","發一支簡單短片，拍日常不用剪","放產品"],["6","主題","發一支跟自己主題有關的短片","放產品"],["7","帶產品","發一篇，可以自然帶到倍鮮一次","硬廣告、購物連結"],["8","正式","照 5 份工作規則，每天正式發片","—"]];
