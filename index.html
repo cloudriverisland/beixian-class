@@ -118,7 +118,7 @@ td.c b{color:var(--leaf)}
 .names{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .nmc{background:var(--mist);border-radius:20px;padding:18px 22px}
 .nmc b{display:block;font-weight:900;font-size:34px;line-height:1.25;color:var(--ink)}
-.nmc span{font-size:22px;font-weight:700;color:#6d9a1a}
+.nmc span{font-size:26px;font-weight:700;color:#6d9a1a}
 /* chrome */
 #bar{position:fixed;left:0;bottom:0;height:6px;background:var(--leaf);transition:width .4s ease;z-index:5}
 #nav{position:fixed;right:18px;bottom:18px;display:flex;gap:10px;align-items:center;z-index:5}
@@ -276,7 +276,7 @@ const plus=`<svg class="plus" viewBox="0 0 10 10"><path d="M3.6 0h2.8v3.6H10v2.8
 document.querySelectorAll('.slide:not(.light)').forEach(s=>s.insertAdjacentHTML('beforeend',plus));
 const topics=[["讀","讀書","讀健康書、生活書","#0a5068","小安"],["健","健康","營養知識、怎麼吃","#6d9a1a","阿健"],["日","日常","上班日常、開箱試吃","#d9752a","小美"],["料","料理","簡單食譜、吃什麼","#8a5bb5","阿德"]];
 $('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">倍鮮${esc(t[4])}</div><div class="ds">${esc(t[1])}｜${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
-$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900">倍鮮${esc(t[4])}<span style="font-weight:500;opacity:.7">（${esc(t[1])}）</span></td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
+$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900;white-space:nowrap">倍鮮${esc(t[4])}</td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
 const names=[["小安","讀書號"],["阿健","健康號"],["小美","日常號"],["阿德","料理號"],["Momo","運動號"],["小芸","媽媽育兒號"],["Kevin","上班族號"],["小胖","減脂便當號"],["阿姨","市場買菜號"],["Ivy","早餐號"],["阿凱","夜貓子號"],["小琪","旅遊吃吃號"]];
 $('#names').innerHTML=names.map(n=>`<div class="nmc"><b>倍鮮${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('');
 const daily=[["15","分鐘","滑內容","只看自己主題的，看完整支"],["10","個起","按讚","只按真的喜歡的"],["3","個起","收藏","好題材留著當參考"],["3","則起","留言","像真人隨手打一句，慢慢加到 10 則"],["5","個起","追蹤","同主題做得好的帳號"],["2","個詞","搜尋","用自己主題的關鍵字"]];
