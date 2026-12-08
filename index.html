@@ -170,10 +170,10 @@ td.c b{color:var(--leaf)}
 <section class="slide">
 <img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
 <p class="kick">小技巧</p>
-<h2>一個信箱，變出 8 個註冊地址</h2>
+<h2>一個信箱，變出 4 個註冊地址</h2>
 <div class="fan">
 <div class="hub"><div class="ic"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#003d51" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="ad">doubled.social<br>@gmail.com</div><div class="sm">加上「+」的信，全部寄回這裡<br>不用再驗電話</div></div>
-<table><thead><tr><th>主題號</th><th>IG（脆跟著 IG）</th><th>TikTok</th></tr></thead><tbody id="mail"></tbody></table>
+<table><thead><tr><th>主題號</th><th>註冊信箱（IG、TikTok 都用這個，脆跟著 IG）</th></tr></thead><tbody id="mail"></tbody></table>
 </div>
 </section>
 
@@ -294,7 +294,7 @@ const plus=`<svg class="plus" viewBox="0 0 10 10"><path d="M3.6 0h2.8v3.6H10v2.8
 document.querySelectorAll('.slide:not(.light)').forEach(s=>s.insertAdjacentHTML('beforeend',plus));
 const topics=[["讀","讀書號","讀健康書、生活書","#0a5068"],["健","健康號","營養知識、怎麼吃","#6d9a1a"],["日","日常號","上班日常、開箱試吃","#d9752a"],["料","料理號","簡單食譜、吃什麼","#8a5bb5"]];
 $('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">倍鮮｜${esc(t[1])}</div><div class="ds">${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
-$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900">${esc(t[1])}</td><td class="c">…<b>+ig${i+1}</b>@gmail.com</td><td class="c">…<b>+tt${i+1}</b>@gmail.com</td></tr>`).join('');
+$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900">${esc(t[1])}</td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
 const daily=[["15","分鐘","滑內容","只看自己主題的，看完整支"],["10","個起","按讚","只按真的喜歡的"],["3","個起","收藏","好題材留著當參考"],["3","則起","留言","像真人隨手打一句，慢慢加到 10 則"],["5","個起","追蹤","同主題做得好的帳號"],["2","個詞","搜尋","用自己主題的關鍵字"]];
 $('#daily').innerHTML=daily.map(d=>`<div class="dy"><div class="n">${esc(d[0])}<small>${esc(d[1])}</small></div><div class="t">${esc(d[2])}</div><div class="s">${esc(d[3])}</div></div>`).join('');
 const days=[["1","開號","開號、填資料、互相追蹤，每個平台刷 15 分鐘","發任何東西"],["2","只看","每天固定動作，開始按讚、收藏","發文、留言"],["3","留言","開始留 2～3 則真人感留言","發影片"],["4","第一篇","發一張生活照或自我介紹","提產品、放連結"],["5","短片","發一支簡單短片，拍日常不用剪","放產品"],["6","主題","發一支跟自己主題有關的短片","放產品"],["7","帶產品","發一篇，可以自然帶到倍鮮一次","硬廣告、購物連結"],["8","正式","照 5 份工作規則，每天正式發片","—"]];
