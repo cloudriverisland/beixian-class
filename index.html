@@ -118,7 +118,7 @@ td.c b{color:var(--leaf)}
 .reveal{font:900 24px "Noto Sans TC",sans-serif;background:transparent;color:var(--leaf);border:3px solid var(--leaf);border-radius:14px;padding:10px 26px;cursor:pointer;margin-top:16px}
 .names{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .nmc{background:var(--mist);border-radius:20px;padding:18px 22px}
-.nmc b{display:block;font-weight:900;font-size:34px;line-height:1.25;color:var(--ink)}
+.nmc b{display:block;font-weight:900;font-size:31px;line-height:1.25;color:var(--ink)}
 .nmc span{font-size:26px;font-weight:700;color:#6d9a1a}
 .hub2{display:grid;gap:6px}
 .stp{display:grid;grid-template-columns:56px 1fr;gap:18px;background:#fff;color:var(--ink);border-radius:24px;padding:22px 26px}
@@ -147,7 +147,7 @@ td.c b{color:var(--leaf)}
 <div>
 <p class="kick">社群矩陣課程・第一堂</p>
 <h1>4 個主題號<br><span class="g">今天開好</span></h1>
-<p class="lead">名字＝倍鮮＋你的暱稱，主題寫在簡介。<br>每個號同時有 FB、IG、脆、TikTok。</p>
+<p class="lead">名字取得像真人，簡介寫「在倍鮮上班」。<br>每個號同時有 FB、IG、脆、TikTok。</p>
 </div>
 <div class="mx" id="mx"></div>
 </div>
@@ -157,9 +157,9 @@ td.c b{color:var(--leaf)}
 <section class="slide light">
 <img class="logo" src="logo.svg" alt="Doubled+ 倍鮮生物科技">
 <p class="kick">帳號取名</p>
-<h2>倍鮮＋誰誰誰，像個真人</h2>
+<h2>名字像真人，身分不藏</h2>
 <div class="names" id="names"></div>
-<p class="lead" style="margin-top:24px">別叫「倍鮮讀書號」，太像官方，刷到的人懶得點。主題寫在簡介就好。</p>
+<p class="lead" style="margin-top:24px">簡介寫「在倍鮮上班的小安」。提到產品就說「我們家的」，<b class="g">不假裝路人推薦</b>。</p>
 </section>
 
 <section class="slide">
@@ -192,7 +192,7 @@ td.c b{color:var(--leaf)}
 <p class="kick">第二步・用自己手機開號，照這個順序</p>
 <h2>IG → 脆 → TikTok，FB 組長管</h2>
 <div class="pcols">
-<div class="pc"><h3><span>FB</span>粉專</h3><ol><li><b>你不用開</b></li><li>組長已開好 4 個粉專</li><li>名稱：倍鮮＋你的暱稱</li><li>IG 開好後，組長幫你連上</li><li>之後發 IG 會自動同步</li></ol></div>
+<div class="pc"><h3><span>FB</span>粉專</h3><ol><li><b>你不用開</b></li><li>組長已開好 4 個粉專</li><li>名稱跟你的 IG 一樣</li><li>IG 開好後，組長幫你連上</li><li>之後發 IG 會自動同步</li></ol></div>
 <div class="pc"><h3><span>IG</span>IG</h3><ol><li>選「<b>用電子郵件註冊</b>」</li><li>填你的專屬信箱</li><li>密碼記下來</li><li>切換成專業帳號</li><li>發 Reel 時打開「分享到 Facebook」</li></ol></div>
 <div class="pc"><h3><span>@</span>脆</h3><ol><li>下載 Threads</li><li>用剛開好的 IG 登入</li><li>名稱頭像自動帶過來</li><li>簡介寫得口語一點</li><li>設成公開</li></ol></div>
 <div class="pc"><h3><span>TT</span>TikTok</h3><ol><li>選「用電子郵件註冊」</li><li>填同一個專屬信箱</li><li>名稱頭像跟 IG 一樣</li><li>切換成企業帳號</li><li><b>只用手機 App 發</b></li></ol></div>
@@ -205,7 +205,7 @@ td.c b{color:var(--leaf)}
 <h2>今天離開前，這 4 件做完</h2>
 <div class="two">
 <ol class="st">
-<li>簡介寫「倍鮮家族」，標註另外 3 個號</li>
+<li>簡介寫「在倍鮮上班的＿＿」，標註另外 3 個號</li>
 <li>4 個號互相追蹤，<span class="hl">不要互相狂按讚</span></li>
 <li>4 個平台的名稱、頭像統一</li>
 <li>打開通知，有人留言就回</li>
@@ -248,7 +248,7 @@ https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixia
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-human-voice/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-health-claims/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-codex-dispatch/SKILL.md
-我的帳號叫「倍鮮＿＿＿」，主題是＿＿＿。讀完跟我說你記住了哪些重點。</pre></div>
+我的帳號叫「＿＿＿」，主題是＿＿＿，簡介寫我在倍鮮上班。讀完跟我說你記住了哪些重點。</pre></div>
 </section>
 
 <section class="slide">
@@ -288,11 +288,11 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plus=`<svg class="plus" viewBox="0 0 10 10"><path d="M3.6 0h2.8v3.6H10v2.8H6.4V10H3.6V6.4H0V3.6h3.6z" fill="#a7cf3e"/></svg>`;
 document.querySelectorAll('.slide:not(.light)').forEach(s=>s.insertAdjacentHTML('beforeend',plus));
-const topics=[["讀","讀書","讀健康書、生活書","#0a5068","小安"],["健","健康","營養知識、怎麼吃","#6d9a1a","阿健"],["日","日常","上班日常、開箱試吃","#d9752a","小美"],["料","料理","簡單食譜、吃什麼","#8a5bb5","阿德"]];
-$('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">倍鮮${esc(t[4])}</div><div class="ds">${esc(t[1])}｜${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
-$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900;white-space:nowrap">倍鮮${esc(t[4])}</td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
-const names=[["小安","讀書號"],["阿健","健康號"],["小美","日常號"],["阿德","料理號"],["Momo","運動號"],["小芸","媽媽育兒號"],["Kevin","上班族號"],["小胖","減脂便當號"],["阿姨","市場買菜號"],["Ivy","早餐號"],["阿凱","夜貓子號"],["小琪","旅遊吃吃號"]];
-$('#names').innerHTML=names.map(n=>`<div class="nmc"><b>倍鮮${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('');
+const topics=[["讀","讀書","讀健康書、生活書","#0a5068","小安的書櫃"],["健","健康","營養知識、怎麼吃","#6d9a1a","阿健吃什麼"],["日","日常","上班日常、開箱試吃","#d9752a","小美下班後"],["料","料理","簡單食譜、吃什麼","#8a5bb5","阿德今天煮啥"]];
+$('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">${esc(t[4])}</div><div class="ds">${esc(t[1])}｜${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
+$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900;white-space:nowrap">${esc(t[4])}</td><td class="c" style="font-size:34px">doubled.social<b>+${i+1}</b>@gmail.com</td></tr>`).join('');
+const names=[["小安的書櫃","讀書"],["阿健吃什麼","健康"],["小美下班後","日常"],["阿德今天煮啥","料理"],["Momo動起來","運動"],["小芸當媽日記","育兒"],["Kevin上班中","上班族"],["小胖減脂便當","減脂便當"],["阿姨逛市場","市場買菜"],["Ivy的早餐桌","早餐"],["阿凱夜貓子","宵夜"],["小琪吃遍台灣","旅遊美食"]];
+$('#names').innerHTML=names.map(n=>`<div class="nmc"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('');
 const daily=[["15","分鐘","滑內容","只看自己主題的，看完整支"],["10","個起","按讚","只按真的喜歡的"],["3","個起","收藏","好題材留著當參考"],["3","則起","留言","像真人隨手打一句，慢慢加到 10 則"],["5","個起","追蹤","同主題做得好的帳號"],["2","個詞","搜尋","用自己主題的關鍵字"]];
 $('#daily').innerHTML=daily.map(d=>`<div class="dy"><div class="n">${esc(d[0])}<small>${esc(d[1])}</small></div><div class="t">${esc(d[2])}</div><div class="s">${esc(d[3])}</div></div>`).join('');
 const days=[["1","開號","開號、填資料、互相追蹤，每個平台刷 15 分鐘","發任何東西"],["2","只看","每天固定動作，開始按讚、收藏","發文、留言"],["3","留言","開始留 2～3 則真人感留言","發影片"],["4","第一篇","發一張生活照或自我介紹","提產品、放連結"],["5","短片","發一支簡單短片，拍日常不用剪","放產品"],["6","主題","發一支跟自己主題有關的短片","放產品"],["7","帶產品","發一篇，可以自然帶到倍鮮一次","硬廣告、購物連結"],["8","正式","照 5 份工作規則，每天正式發片","—"]];
