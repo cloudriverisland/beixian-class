@@ -304,10 +304,10 @@ const ans=["x 110～970、y 285～1635","二選一：開著就不手動發 FB；
 $('#ans').innerHTML=ans.map(t=>`<li>${esc(t)}</li>`).join('');
 $('#rv').addEventListener('click',e=>{e.stopPropagation();$('#ans').classList.toggle('on')});
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();const el=document.getElementById(b.dataset.t);try{await navigator.clipboard.writeText(el.textContent);b.textContent='已複製'}catch(err){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'}setTimeout(()=>b.textContent='複製',2200)}));
+const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`};
 const slides=[...document.querySelectorAll('.slide')],N=slides.length;
 let cur=0;
-const go=i=>{cur=Math.max(0,Math.min(N-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j==cur));$('#cnt').textContent=(cur+1)+' / '+N;$('#bar').style.width=((cur+1)/N*100)+'%';try{history.replaceState(null,'','#p'+(cur+1))}catch(e){}};
-const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`};
+const go=i=>{fit();cur=Math.max(0,Math.min(N-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j==cur));$('#cnt').textContent=(cur+1)+' / '+N;$('#bar').style.width=((cur+1)/N*100)+'%';try{history.replaceState(null,'','#p'+(cur+1))}catch(e){}};
 addEventListener('resize',fit);fit();
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key=='Home')go(0);else if(e.key=='End')go(N-1)});
 $('#nx').addEventListener('click',()=>go(cur+1));$('#pv').addEventListener('click',()=>go(cur-1));
