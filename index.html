@@ -4,200 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>倍鮮開號養號課</title>
-<meta name="claude:search" content="社群矩陣上課用的教學網頁：四個主題帳號各有 FB、IG、脆、TikTok，照今天的順序先由老闆開公司信箱和企業管理平台，再由員工逐一開號，之後七天養號。大字投影版，綠色主調配萊姆綠重點，平台分頁和七天按鈕可以點選，附可複製的 AI 提示詞與考題。">
+<meta name="claude:search" content="倍鮮社群矩陣的上課簡報，全螢幕翻頁：四個主題帳號、公司信箱與加號地址、企業管理平台、IG 脆 TikTok 抖音開號步驟、七天養號進度、禁止事項，以及下週一給 AI 的提示詞與考題。深藍綠底配葉子綠重點，左上角有品牌標誌，用方向鍵翻頁。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday classroom, read on a projector: few words per screen, huge type
-   IDEA a running order printed for the day: one rail from "boss does this" to "next Monday"
-   PICTURE the account matrix: four topic profiles, each with its four platform badges
-   COLOUR white ground, emerald field, lime for the step being taught, soft mint panels
-   TYPE Noto Sans TC 900 display, 500 body at 21px
-   LAYOUT hero = title over the 4-account matrix; then a left rail of big step numbers with content to the right; phone: rail collapses above each step */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08140f);--ink:light-dark(#0b2118,#eef7f2);--mute:light-dark(#4c6358,#a6c2b5);--em:#0b6b4f;--em2:light-dark(#e6f5ee,#10271f);--lime:#c6f35e;--line:light-dark(#d2e6dc,#21402f);--red:light-dark(#d93a2b,#ff7a6b);--redbg:light-dark(#fff0ee,#2e1512)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a premium brand keynote for a training morning: calm, confident, very large type
+   IDEA the Doubled+ identity itself: deep teal field, the green leaf and the plus sign as the only ornaments
+   PICTURE each slide's one big element (the 4-account matrix, the 7-day ladder, the inbox fan-out)
+   COLOUR #003d51 teal ground, white ink, leaf green #a7cf3e for the point that matters; some slides invert to white
+   TYPE Noto Sans TC 900 for titles, Montserrat 800 for numbers
+   LAYOUT fixed 1600x900 stage scaled to the screen, logo top-left, page count bottom-right */
+:root{--teal:#003d51;--teal2:#0a5068;--teal3:#06475d;--leaf:#a7cf3e;--leaf2:#c9e57a;--ink:#0b2a36;--paper:#ffffff;--mist:#eef5f2;--red:#ff6b57}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
-header{background:var(--em);color:#fff;padding:clamp(36px,5vw,72px) 0 clamp(40px,5vw,72px)}
-h1{font-weight:900;font-size:clamp(42px,6vw,76px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
-h1 span{color:var(--lime)}
-.lead{font-size:clamp(22px,2.2vw,28px);margin:0 0 34px;color:#d8f2e6;max-width:30em}
-.matrix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.acct{background:#fff;color:#0b2118;border-radius:22px;padding:20px 18px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 0 rgba(0,0,0,.14)}
-.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:28px;color:#fff}
-.acct .nm{font-weight:900;font-size:24px;line-height:1.2}
-.acct .who{font-size:17px;color:#4c6358;margin-top:-8px}
-.plats{display:flex;flex-wrap:wrap;gap:6px}
-.plats i{font-style:normal;font-weight:700;font-size:15px;background:#e6f5ee;border-radius:8px;padding:3px 10px}
-.flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.flow a{text-decoration:none;font-weight:900;font-size:19px;background:rgba(255,255,255,.12);border-radius:999px;padding:10px 20px}
-.flow a:hover,.flow a:focus-visible{background:var(--lime);color:#0b2118;outline:none}
-.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(18px,3vw,40px);padding:clamp(40px,5vw,72px) 0;border-bottom:3px solid var(--line)}
-.rail{position:relative}
-.num{width:100px;height:100px;border-radius:28px;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:900;font-size:54px;position:sticky;top:20px}
-.who2{display:inline-block;font-weight:900;font-size:18px;background:var(--lime);color:#0b2118;border-radius:8px;padding:2px 12px;margin-bottom:8px}
-h2{font-weight:900;font-size:clamp(34px,4vw,52px);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
-.sub{font-size:23px;color:var(--mute);margin:0 0 28px}
-h3{font-weight:900;font-size:28px;margin:0 0 12px}
-ol.big{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-ol.big>li{counter-increment:s;position:relative;display:block;background:var(--em2);border-radius:16px;padding:16px 20px 16px 84px;min-height:76px}
-ol.big>li::before{content:counter(s);position:absolute;left:18px;top:16px;width:46px;height:46px;border-radius:12px;background:var(--em);color:#fff;font-weight:900;font-size:24px;display:grid;place-items:center}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.hl{background:var(--lime);color:#0b2118;font-weight:900;padding:0 6px;border-radius:6px}
-code{font-family:inherit;font-weight:700;background:var(--em2);border:2px solid var(--line);padding:1px 10px;border-radius:10px;white-space:nowrap}
-.note{border-left:10px solid var(--em);background:var(--em2);border-radius:14px;padding:18px 24px;margin-top:24px;font-size:22px}
-.stop{border-left-color:var(--red);background:var(--redbg)}
-.stop b{color:var(--red)}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.tab{font:900 22px "Noto Sans TC",sans-serif;border:3px solid var(--em);background:transparent;color:var(--ink);border-radius:16px;padding:10px 24px;min-height:56px;cursor:pointer}
-.tab[aria-selected=true]{background:var(--em);color:#fff}
-.tab:focus-visible{outline:4px solid var(--lime);outline-offset:2px}
-.panel{min-height:420px}
-.scroll{overflow-x:auto;border:3px solid var(--line);border-radius:18px}
-table{border-collapse:collapse;width:100%;font-size:21px}
-th,td{padding:14px 18px;text-align:left;border-bottom:2px solid var(--line)}
-th{background:var(--em);color:#fff}
-tr:last-child td{border-bottom:0}
-.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:18px}
-.day{font:900 20px/1.2 "Noto Sans TC",sans-serif;border:3px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 4px;cursor:pointer;min-height:76px}
-.day small{display:block;font-size:15px;font-weight:700;color:var(--mute);margin-top:4px}
-.day[aria-selected=true]{background:var(--em);border-color:var(--em);color:#fff}
-.day[aria-selected=true] small{color:#d8f2e6}
-.day:focus-visible{outline:4px solid var(--lime);outline-offset:2px}
-.dayshow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.dayshow div{border-radius:20px;padding:22px 26px;font-size:26px;font-weight:700;line-height:1.5}
-.dayshow .do{background:var(--em2)}
-.dayshow .no{background:var(--redbg)}
-.dayshow b{display:block;font-size:19px;font-weight:900;margin-bottom:6px}
-.dayshow .do b{color:var(--em)}
-.dayshow .no b{color:var(--red)}
-:root[data-theme=dark] .dayshow .do b{color:#7fe0b6}
-.xs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.xs li{background:var(--redbg);border-radius:14px;padding:14px 18px;font-weight:700}
-.xs li::before{content:"✕";color:var(--red);font-weight:900;margin-right:12px}
-.copybox{position:relative;border:3px solid var(--line);border-radius:18px;margin:14px 0 22px;background:var(--em2)}
-.copybox pre{margin:0;padding:70px 24px 22px;white-space:pre-wrap;overflow-wrap:anywhere;font:500 19px/1.7 "Noto Sans TC",sans-serif}
-.copy{position:absolute;top:12px;right:12px;font:900 20px "Noto Sans TC",sans-serif;background:var(--em);color:#fff;border:0;border-radius:12px;padding:10px 24px;min-height:48px;cursor:pointer}
-.copy:focus-visible{outline:4px solid var(--lime)}
-details{border:3px solid var(--line);border-radius:18px;padding:16px 24px}
-summary{cursor:pointer;font-weight:900;font-size:24px}
-footer{padding:30px 0 40px;color:var(--mute);font-size:17px}
-@media(max-width:980px){.matrix{grid-template-columns:repeat(2,minmax(0,1fr))}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}.num{position:static;width:72px;height:72px;font-size:38px;border-radius:20px}.two,.dayshow,.xs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:18px}.matrix{gap:10px}.acct{padding:14px}.acct .nm{font-size:19px}.av{width:48px;height:48px;font-size:22px}table{font-size:16px}th,td{padding:8px 10px}.dayshow div{font-size:21px}code{white-space:normal;overflow-wrap:anywhere}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{margin:0;height:100%;background:#00222e;overflow:hidden}
+body{font:500 34px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:#fff}
+#vp{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;padding:120px 110px 90px;background:var(--teal);color:#fff;opacity:0;visibility:hidden;transition:opacity .45s ease,transform .45s ease;transform:translateY(14px);overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.light{background:var(--paper);color:var(--ink)}
+.logo{position:absolute;top:44px;left:110px;height:52px;width:auto}
+.slide .plus{position:absolute;right:-60px;bottom:-60px;width:360px;height:360px;opacity:.07;pointer-events:none}
+.kick{font-weight:900;font-size:26px;color:var(--leaf);margin:0 0 14px}
+.light .kick{color:#6d9a1a}
+h1{font-weight:900;font-size:104px;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-weight:900;font-size:72px;line-height:1.12;letter-spacing:-.01em;margin:0 0 30px}
+.lead{font-size:38px;color:#cfe4ea;margin:26px 0 0;max-width:24em}
+.light .lead{color:#4b6670}
+.g{color:var(--leaf)}
+.light .g{color:#6d9a1a}
+.num{font-family:Montserrat,"Noto Sans TC",sans-serif;font-weight:800}
+/* cover */
+.cover{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center;height:100%}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.acct{background:#fff;color:var(--ink);border-radius:26px;padding:26px 26px 22px;box-shadow:0 18px 0 rgba(0,0,0,.18)}
+.acct .av{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:32px;margin-bottom:14px}
+.acct .nm{font-weight:900;font-size:32px;line-height:1.2}
+.acct .ds{font-size:22px;color:#5b7480;margin:4px 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips i{font-style:normal;font-weight:700;font-size:19px;background:var(--mist);border-radius:8px;padding:2px 12px}
+/* flow */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.ph{border-radius:30px;padding:40px 36px;background:var(--teal2);min-height:400px;position:relative}
+.ph.now{background:var(--leaf);color:var(--ink)}
+.ph .when{font-weight:900;font-size:30px;opacity:.85}
+.ph .what{font-weight:900;font-size:64px;line-height:1.1;margin:18px 0 18px}
+.ph ul{margin:0;padding-left:1.1em;font-size:30px}
+.ph .tag{position:absolute;top:-22px;left:36px;background:#fff;color:var(--ink);font-weight:900;font-size:22px;border-radius:999px;padding:4px 18px}
+/* steps */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+ol.st{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:20px}
+ol.st li{counter-increment:s;position:relative;padding:18px 26px 18px 104px;border-radius:22px;background:var(--teal2);min-height:86px;font-size:34px}
+.light ol.st li{background:var(--mist)}
+ol.st li::before{content:counter(s);position:absolute;left:22px;top:14px;width:62px;height:62px;border-radius:18px;background:var(--leaf);color:var(--ink);display:grid;place-items:center;font:800 32px Montserrat,sans-serif}
+.light ol.st li::before{background:var(--teal);color:#fff}
+.hl{background:var(--leaf);color:var(--ink);font-weight:900;border-radius:8px;padding:0 10px}
+.big{font-weight:900;font-size:46px;line-height:1.3;margin:0}
+.code{font-family:Montserrat,"Noto Sans TC",sans-serif;font-weight:700;white-space:nowrap}
+.side{border-radius:30px;padding:44px 44px;background:var(--teal3);height:100%}
+.light .side{background:var(--mist)}
+/* inbox fan */
+.fan{display:grid;grid-template-columns:520px 1fr;gap:56px;align-items:center;margin-top:10px}
+.hub{background:#fff;color:var(--ink);border-radius:30px;padding:40px 36px;text-align:center}
+.hub .ic{width:110px;height:110px;margin:0 auto 18px;border-radius:28px;background:var(--leaf);display:grid;place-items:center}
+.hub .ad{font:800 30px Montserrat,sans-serif;word-break:break-all}
+.hub .sm{font-size:24px;color:#5b7480;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:28px}
+th,td{padding:15px 20px;text-align:left;border-bottom:2px solid rgba(255,255,255,.14)}
+th{color:var(--leaf);font-weight:900;font-size:24px}
+td.c{font:700 26px Montserrat,"Noto Sans TC",sans-serif;white-space:nowrap}
+td.c b{color:var(--leaf)}
+/* platforms */
+.pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pc{background:var(--mist);border-radius:28px;padding:34px 32px;color:var(--ink)}
+.pc h3{display:flex;align-items:center;gap:16px;font-weight:900;font-size:44px;margin:0 0 18px}
+.pc h3 span{width:64px;height:64px;border-radius:18px;background:var(--teal);color:#fff;display:grid;place-items:center;font:800 26px Montserrat,sans-serif}
+.pc ol{margin:0;padding-left:1.2em;font-size:28px}
+.pc li{margin:8px 0}
+.pc li::marker{font-weight:900;color:#6d9a1a}
+/* 7 days */
+.ladder{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;align-items:end;height:400px;margin-top:20px}
+.rung{border-radius:22px 22px 10px 10px;background:var(--teal2);padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:3px solid transparent;font:inherit;color:#fff;text-align:left}
+.rung .d{font:800 24px Montserrat,"Noto Sans TC",sans-serif;opacity:.8}
+.rung .w{font-weight:900;font-size:28px;line-height:1.2}
+.rung[aria-pressed=true]{background:var(--leaf);color:var(--ink)}
+.rung:focus-visible{border-color:#fff;outline:none}
+.dshow{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.dshow div{border-radius:24px;padding:24px 30px;font-size:34px;font-weight:700;background:var(--teal3)}
+.dshow b{display:block;font-size:22px;color:var(--leaf);margin-bottom:4px}
+.dshow .no b{color:var(--red)}
+/* daily */
+.daily{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dy{background:var(--mist);border-radius:26px;padding:28px 30px;color:var(--ink)}
+.dy .n{font:800 56px/1 Montserrat,sans-serif;color:var(--teal)}
+.dy .n small{font-size:24px;margin-left:6px}
+.dy .t{font-weight:900;font-size:34px;margin:12px 0 4px}
+.dy .s{font-size:24px;color:#5b7480}
+/* donts */
+.xs{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;list-style:none;padding:0;margin:0}
+.xs li{display:flex;gap:18px;align-items:center;font-size:32px;font-weight:700;background:var(--teal2);border-radius:20px;padding:16px 24px}
+.xs li::before{content:"";flex:none;width:40px;height:40px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M13 13l14 14M27 13L13 27' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.warnbar{margin-top:30px;border-radius:24px;background:#fff;color:var(--ink);padding:24px 34px;font-size:30px}
+.warnbar b{color:#c2372a}
+/* prompt */
+.pbox{position:relative;background:var(--teal3);border-radius:26px;padding:30px 36px;margin-top:6px}
+.pbox pre{margin:0;white-space:pre-wrap;word-break:break-all;font:500 24px/1.65 "Noto Sans TC",sans-serif;color:#e3f0f3}
+.copy{position:absolute;top:22px;right:22px;font:900 24px "Noto Sans TC",sans-serif;background:var(--leaf);color:var(--ink);border:0;border-radius:14px;padding:12px 30px;cursor:pointer}
+.ans{display:none;margin-top:18px;columns:2;column-gap:40px;font-size:24px}
+.ans.on{display:block}
+.ans li{margin:0 0 8px;break-inside:avoid}
+.reveal{font:900 24px "Noto Sans TC",sans-serif;background:transparent;color:var(--leaf);border:3px solid var(--leaf);border-radius:14px;padding:10px 26px;cursor:pointer;margin-top:16px}
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:6px;background:var(--leaf);transition:width .4s ease;z-index:5}
+#nav{position:fixed;right:18px;bottom:18px;display:flex;gap:10px;align-items:center;z-index:5}
+#nav button{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
+#nav button:hover{background:var(--leaf);color:var(--ink)}
+#cnt{font:800 18px Montserrat,sans-serif;color:#fff;background:rgba(0,0,0,.25);border-radius:999px;padding:6px 14px}
+.hint{position:absolute;left:110px;bottom:46px;font-size:22px;color:#8fb3be}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
 </style>
 </head>
 <body>
-<header>
-<div class="wrap">
-<h1>倍鮮社群矩陣<br><span>4 個主題號</span>，今天開好</h1>
-<p class="lead">每個主題一個人負責，一個號同時有 FB、IG、脆、TikTok。今天開號，接著養號 7 天，下週一教剪片。</p>
-<div class="matrix" id="matrix"></div>
-<div class="flow"><a href="#s1">1 老闆先做</a><a href="#s2">2 員工開號</a><a href="#s3">3 開完設定</a><a href="#s4">4 養號 7 天</a><a href="#s5">5 千萬別做</a><a href="#s6">6 下週一</a></div>
-</div>
-</header>
+<div id="vp"><div id="stage">
 
-<main class="wrap">
-
-<section class="step" id="s1">
-<div class="rail"><div class="num">1</div></div>
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<div class="cover">
 <div>
-<span class="who2">老闆做</span>
-<h2>先開公司信箱和粉專</h2>
-<p class="sub">所有帳號都掛在公司名下，員工離職帳號還是公司的。</p>
+<p class="kick">社群矩陣課程・第一堂</p>
+<h1>4 個主題號<br><span class="g">今天開好</span></h1>
+<p class="lead">一個主題一個人負責，每個號同時有 FB、IG、脆、TikTok。</p>
+</div>
+<div class="mx" id="mx"></div>
+</div>
+<div class="hint">按 → 或空白鍵翻頁</div>
+</section>
+
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">今天的安排</p>
+<h2>分三步走，不要一開號就猛發</h2>
+<div class="phases">
+<div class="ph now"><span class="tag">今天</span><div class="when">第 0 天</div><div class="what">開號</div><ul><li>老闆開公司信箱和粉專</li><li>每人開好 4 個平台</li></ul></div>
+<div class="ph"><span class="tag">接著</span><div class="when">第 1～7 天</div><div class="what">養號</div><ul><li>每天滑、按讚、留言</li><li>慢慢開始發文</li></ul></div>
+<div class="ph"><span class="tag">下週一</span><div class="when">第 8 天起</div><div class="what">教剪片</div><ul><li>開通 Claude</li><li>每天正式發片</li></ul></div>
+</div>
+</section>
+
+<section class="slide light">
+<img class="logo" src="logo.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">第一步・老闆做</p>
+<h2>公司信箱，只開一個</h2>
 <div class="two">
-<div><h3>公司 Gmail（只開 1 個）</h3>
-<ol class="big">
+<ol class="st">
 <li>Gmail 註冊，選「用於工作或我的商家」</li>
 <li>密碼老闆設、老闆保管</li>
 <li>用老闆手機收簡訊，<span class="hl">只驗這一次</span></li>
 <li>開兩步驟驗證，綁老闆手機</li>
-</ol></div>
-<div><h3>FB 企業管理平台</h3>
-<ol class="big">
-<li>打開 <code>business.facebook.com</code></li>
+</ol>
+<div class="side"><p class="big">為什麼用公司信箱？</p><p style="margin:18px 0 0">所有驗證碼、改密碼的信都寄到公司。<br>員工離職，帳號還在公司手上。</p></div>
+</div>
+</section>
+
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">小技巧</p>
+<h2>一個信箱，變出 8 個註冊地址</h2>
+<div class="fan">
+<div class="hub"><div class="ic"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#003d51" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div class="ad">doubled.social<br>@gmail.com</div><div class="sm">加上「+」的信，全部寄回這裡<br>不用再驗電話</div></div>
+<table><thead><tr><th>主題號</th><th>IG（脆跟著 IG）</th><th>TikTok</th></tr></thead><tbody id="mail"></tbody></table>
+</div>
+</section>
+
+<section class="slide light">
+<img class="logo" src="logo.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">第一步・老闆做</p>
+<h2>FB 粉專開在公司名下</h2>
+<div class="two">
+<ol class="st">
+<li>打開 <span class="code">business.facebook.com</span></li>
 <li>建立商家資產組合，名稱「倍鮮」</li>
 <li>新增 4 個粉專，每個主題一個</li>
-<li>邀請員工，給<span class="hl">部分權限</span>，只管自己那個</li>
-</ol></div>
-</div>
-<div class="note"><b>一個信箱變 8 個：</b>Gmail 會忽略「+」後面的字。<code>doubled.social+ig1@gmail.com</code> 的信，會進 <code>doubled.social@gmail.com</code> 同一個信箱，不用再驗電話。</div>
-</div>
-</section>
-
-<section class="step" id="s2">
-<div class="rail"><div class="num">2</div></div>
-<div>
-<span class="who2">員工做</span>
-<h2>每個人開自己的號</h2>
-<p class="sub">在自己手機上，一個平台一個平台來。驗證碼請老闆從公司 Gmail 念給你。</p>
-<h3>你的註冊信箱</h3>
-<div class="scroll" style="margin-bottom:28px"><table><thead><tr><th>主題號</th><th>IG（脆跟著 IG）</th><th>TikTok</th></tr></thead><tbody id="mailrows"></tbody></table></div>
-<div class="tabs" role="tablist" id="ptabs"></div>
-<div class="panel" id="ppanel" role="tabpanel"></div>
+<li>邀請員工，給<span class="hl">部分權限</span></li>
+</ol>
+<div class="side"><p class="big">權限怎麼給？</p><p style="margin:18px 0 0">員工只管自己那個粉專。<br><b>完整控制權只有老闆有</b>，員工離職直接移除，粉專還是公司的。</p></div>
 </div>
 </section>
 
-<section class="step" id="s3">
-<div class="rail"><div class="num">3</div></div>
-<div>
-<span class="who2">大家一起</span>
-<h2>開完馬上做這 4 件</h2>
-<p class="sub">今天離開前全部打勾。</p>
-<ol class="big">
+<section class="slide light">
+<img class="logo" src="logo.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">第二步・員工在自己手機上做</p>
+<h2>開號：IG、脆、TikTok</h2>
+<div class="pcols">
+<div class="pc"><h3><span>IG</span>Instagram</h3><ol><li>選「<b>用電子郵件註冊</b>」</li><li>填表上你的 +ig 信箱</li><li>密碼用老闆給的</li><li>切換成專業帳號</li><li>連到你的 FB 粉專</li></ol></div>
+<div class="pc"><h3><span>@</span>脆</h3><ol><li>下載 Threads</li><li>用剛開好的 IG 登入</li><li>名稱頭像自動帶過來</li><li>簡介寫得口語一點</li><li>設成公開</li></ol></div>
+<div class="pc"><h3><span>TT</span>TikTok</h3><ol><li>選「使用電子郵件註冊」</li><li>填表上你的 +tt 信箱</li><li>名稱頭像跟 IG 一樣</li><li>切換成企業帳號</li><li><b>只用手機 App 發片</b></li></ol></div>
+</div>
+</section>
+
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">開完號</p>
+<h2>今天離開前，這 4 件做完</h2>
+<div class="two">
+<ol class="st">
 <li>簡介寫「倍鮮家族」，標註另外 3 個號</li>
-<li>4 個號互相追蹤就好，<span class="hl">不要互相狂按讚</span></li>
-<li>帳號名稱填進老闆的登記表，密碼老闆另外存</li>
+<li>4 個號互相追蹤，<span class="hl">不要互相狂按讚</span></li>
+<li>帳號填進登記表，密碼老闆另外存</li>
 <li>簽帳號歸屬切結書</li>
 </ol>
+<div class="side"><p class="big">抖音呢？</p><p style="margin:18px 0 0">先用一個人的台灣門號試。<br>註冊不了或沒流量就先跳過。<br><b class="g">不買來路不明的門號或代註冊。</b></p></div>
 </div>
 </section>
 
-<section class="step" id="s4">
-<div class="rail"><div class="num">4</div></div>
-<div>
-<span class="who2">接下來 7 天</span>
-<h2>養號：先像真人一樣用</h2>
-<p class="sub">新號一開就猛發會被限流。每天每個平台滑 30 分鐘，讓平台知道你喜歡什麼。點下面的天數看當天要做什麼。</p>
-<div class="days" role="tablist" id="days"></div>
-<div class="dayshow" id="dayshow"></div>
-<h3 style="margin-top:34px">每天固定動作</h3>
-<div class="scroll"><table><thead><tr><th>動作</th><th>每天多少</th></tr></thead><tbody id="dailyrows"></tbody></table></div>
-</div>
+<section class="slide light">
+<img class="logo" src="logo.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">第三步・養號</p>
+<h2>每天每個平台，固定做這些</h2>
+<div class="daily" id="daily"></div>
+<p class="lead" style="margin-top:28px">新號一開就猛發，會被當成機器人。先像真人一樣用，讓平台知道你喜歡什麼。</p>
 </section>
 
-<section class="step" id="s5">
-<div class="rail"><div class="num">5</div></div>
-<div>
-<span class="who2">一定要記住</span>
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">第三步・養號</p>
+<h2>7 天，一階一階爬上去</h2>
+<div class="ladder" id="ladder"></div>
+<div class="dshow" id="dshow"></div>
+</section>
+
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">一定要記住</p>
 <h2>這些千萬別做</h2>
-<p class="sub">做了任何一項，平台都可能把你當機器人或廣告號。</p>
-<ul class="xs" id="donts"></ul>
-<div class="note stop"><b>被限流的樣子：</b>觀看數突然變 0、跳出「確認你是真人」、留言發不出去。<br>這時當天停止按讚留言追蹤，只滑內容，隔 1～2 天再慢慢恢復，截圖回報老闆。</div>
-</div>
+<ul class="xs" id="xs"></ul>
+<div class="warnbar"><b>被限流的樣子：</b>觀看突然變 0、跳出「確認你是真人」、留言發不出去。<br>當天停止按讚留言追蹤，只滑內容，隔 1～2 天再恢復，截圖回報老闆。</div>
 </section>
 
-<section class="step" id="s6" style="border-bottom:0">
-<div class="rail"><div class="num">6</div></div>
-<div>
-<span class="who2">下週一</span>
-<h2>開通 Claude，開始教剪片</h2>
-<p class="sub">把這段貼給 Claude，它會去讀我們的 5 份工作規則。</p>
-<div class="copybox"><button class="copy" data-t="p1">複製</button><pre id="p1">請先讀這五份工作規則，之後都照它們做：
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">下週一</p>
+<h2>開通 Claude，貼這段給它</h2>
+<div class="pbox"><button class="copy" data-t="p1">複製</button><pre id="p1">請先讀這五份工作規則，之後都照它們做：
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-daily-social/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-short-video/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-human-voice/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-health-claims/SKILL.md
 https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixian-codex-dispatch/SKILL.md
 我負責的是「倍鮮｜＿＿＿」號，主題是＿＿＿。讀完跟我說你記住了哪些重點。</pre></div>
-<h3>再考它 9 題，確認真的讀了</h3>
-<div class="copybox"><button class="copy" data-t="p2">複製</button><pre id="p2">考你 9 題，只能照剛剛那五份規則回答，規則裡沒寫的就說「規則沒寫」，不要自己猜：
+</section>
+
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<p class="kick">下週一</p>
+<h2>考它 9 題，確認真的讀了</h2>
+<div class="pbox"><button class="copy" data-t="p2">複製</button><pre id="p2" style="font-size:22px">考你 9 題，只能照剛剛那五份規則回答，規則裡沒寫的就說「規則沒寫」，不要自己猜：
 1. 影片的字和重點畫面要放在 1080×1920 畫面的哪個範圍內？
 2. IG 發 Reel 時「分享到 Facebook」要怎麼處理？
 3. 到別人貼文底下留言，一天最多幾則？
@@ -207,37 +269,53 @@ https://raw.githubusercontent.com/cloudriverisland/ai-creator-skills/main/beixia
 7. 「吃倍鮮 B 群，代謝變好」這句哪裡錯？要怎麼改？
 8. 宣稱醫療效能，罰鍰是多少？
 9. 把工作派給 Codex 時，貼上之後、按送出之前要先做什麼？</pre></div>
-<details><summary>看答案（對 8 題以上才算讀到）</summary><ol id="answers" style="font-size:21px"></ol></details>
+<button class="reveal" id="rv">看答案（對 8 題以上才算讀到）</button>
+<ol class="ans" id="ans"></ol>
+</section>
+
+<section class="slide">
+<img class="logo" src="logo-white.svg" alt="Doubled+ 倍鮮生物科技">
+<div style="height:100%;display:grid;align-content:center">
+<p class="kick">今天就到這裡</p>
+<h1>先開號，<br><span class="g">養 7 天</span>，下週一見</h1>
+<p class="lead">有問題截圖丟群組。規則都在 github.com/cloudriverisland/ai-creator-skills</p>
 </div>
 </section>
 
-</main>
-<footer><div class="wrap">表裡的 Gmail 帳號是舉例，換成實際開的那一個。主題名稱也可以換。5 份規則在 <a href="https://github.com/cloudriverisland/ai-creator-skills">github.com/cloudriverisland/ai-creator-skills</a></div></footer>
+</div></div>
+<div id="bar"></div>
+<div id="nav"><span id="cnt"></span><button id="pv" aria-label="上一頁">‹</button><button id="nx" aria-label="下一頁">›</button></div>
 
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const topics=[["讀","倍鮮｜讀書號","讀健康書、生活書","#0b6b4f"],["健","倍鮮｜健康號","營養知識、吃法","#e2562c"],["日","倍鮮｜日常號","上班日常、開箱試吃","#2a6fdb"],["料","倍鮮｜料理號","簡單食譜、吃什麼","#b5821c"]];
-$('#matrix').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">${esc(t[1])}</div><div class="who">${esc(t[2])}</div><div class="plats"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
-$('#mailrows').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900;white-space:nowrap">${esc(t[1].split('｜')[1])}</td><td><code>doubled.social+ig${i+1}@gmail.com</code></td><td><code>doubled.social+tt${i+1}@gmail.com</code></td></tr>`).join('');
-const plats=[["IG",["選「建立新帳號」→「<span class=hl>用電子郵件註冊</span>」","填你的 IG 信箱（表格裡 +ig 那個）","密碼用老闆給的，不要自己改","設定 → 切換為專業帳號","帳號管理中心 → 連到你的 FB 粉專","要驗電話：先跳過，跳不過請老闆驗"]],["脆",["下載 Threads","用剛開好的 IG 登入","名稱、頭像會自動帶過來","簡介寫得口語一點","個人檔案設「公開」"]],["TikTok",["選「使用電子郵件註冊」","填你的 TikTok 信箱（表格裡 +tt 那個）","名稱、頭像、簡介跟 IG 一樣","設定 → 切換為企業帳號","<span class=hl>一律用手機 App 發片</span>，不要用電腦網頁"]],["抖音",["先用一個人的台灣門號試","註冊不了或沒流量，就先跳過","有時一定要大陸手機號","<span class=hl>不買來路不明的門號或代註冊</span>"]]];
-const pt=$('#ptabs'),pp=$('#ppanel');
-pt.innerHTML=plats.map((p,i)=>`<button class="tab" role="tab" id="pt${i}" aria-selected="${i==0}">${esc(p[0])}</button>`).join('');
-const showP=i=>{pt.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j==i));pp.innerHTML=`<ol class="big">${plats[i][1].map(x=>`<li>${x}</li>`).join('')}</ol>`;};
-pt.querySelectorAll('.tab').forEach((b,i)=>b.addEventListener('click',()=>showP(i)));showP(0);
-const days=[["第1天","開號","開號、填資料、互相追蹤，每個平台刷 15 分鐘","發任何東西"],["第2天","只看","每天固定動作，開始按讚、收藏","發文、留言"],["第3天","留言","每天固定動作，開始留 2～3 則真人感留言","發影片"],["第4天","第一篇","發第 1 篇：一張生活照或自我介紹","提產品、放連結"],["第5天","短片","發 1 篇簡單短片，拍日常，不用剪","放產品"],["第6天","主題","發 1 篇跟自己主題有關的短片","放產品"],["第7天","帶產品","發 1 篇，可以自然帶到倍鮮一次","硬廣告、購物連結"],["第8天","正式","照 5 份工作規則，每天正式發片","—"]];
-const dw=$('#days'),ds=$('#dayshow');
-dw.innerHTML=days.map((d,i)=>`<button class="day" role="tab" aria-selected="${i==0}">${esc(d[0])}<small>${esc(d[1])}</small></button>`).join('');
-const showD=i=>{dw.querySelectorAll('.day').forEach((b,j)=>b.setAttribute('aria-selected',j==i));ds.innerHTML=`<div class="do"><b>今天要做</b>${esc(days[i][2])}</div><div class="no"><b>今天先不要</b>${esc(days[i][3])}</div>`;};
-dw.querySelectorAll('.day').forEach((b,i)=>b.addEventListener('click',()=>showD(i)));showD(0);
-const daily=[["滑自己主題的內容，看完整支","15～20 分鐘"],["按讚，只按真的喜歡的","10～20 個"],["收藏好題材，之後當參考","3～5 個"],["留言，像真人隨手打一句","3～5 則，慢慢加到 10 則"],["追蹤同主題做得好的帳號","5～10 個"],["用主題關鍵字搜尋","2～3 個詞"]];
-$('#dailyrows').innerHTML=daily.map(r=>`<tr><td>${esc(r[0])}</td><td style="white-space:nowrap;font-weight:900">${esc(r[1])}</td></tr>`).join('');
-const donts=["一天追蹤幾十個人、按幾十個讚","4 個號互相狂按讚、狂留言","發廣告、放購物連結、私訊推銷","同一支手機一直切換帳號","名稱、頭像改來改去","買粉、買讚、用刷量工具","開 VPN 登入","密碼傳到 LINE 群組"];
-$('#donts').innerHTML=donts.map(t=>`<li>${esc(t)}</li>`).join('');
-const ans=["x 110～970、y 285～1635","二選一：開著就不要再手動發 FB；關掉就自己手動發 FB。兩個都做，FB 會重複兩支","10 則，每則隔幾分鐘","不自己判斷，回「這個要問你的醫生或藥師比較準」","1 個","不行。魚油不在官方可講功能的清單裡，講心血管算醫療效能","把營養素功能寫成產品功效。要寫成「維生素 B1 有助於維持能量正常代謝」","60 萬～500 萬","放大確認輸入框內容對不對，剪貼簿可能被蓋掉"];
-$('#answers').innerHTML=ans.map(t=>`<li>${esc(t)}</li>`).join('');
-document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const el=document.getElementById(b.dataset.t);try{await navigator.clipboard.writeText(el.textContent);b.textContent='已複製'}catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'}setTimeout(()=>b.textContent='複製',2200)}));
+const plus=`<svg class="plus" viewBox="0 0 10 10"><path d="M3.6 0h2.8v3.6H10v2.8H6.4V10H3.6V6.4H0V3.6h3.6z" fill="#a7cf3e"/></svg>`;
+document.querySelectorAll('.slide:not(.light)').forEach(s=>s.insertAdjacentHTML('beforeend',plus));
+const topics=[["讀","讀書號","讀健康書、生活書","#0a5068"],["健","健康號","營養知識、怎麼吃","#6d9a1a"],["日","日常號","上班日常、開箱試吃","#d9752a"],["料","料理號","簡單食譜、吃什麼","#8a5bb5"]];
+$('#mx').innerHTML=topics.map(t=>`<div class="acct"><div class="av" style="background:${t[3]}">${esc(t[0])}</div><div class="nm">倍鮮｜${esc(t[1])}</div><div class="ds">${esc(t[2])}</div><div class="chips"><i>FB</i><i>IG</i><i>脆</i><i>TikTok</i></div></div>`).join('');
+$('#mail').innerHTML=topics.map((t,i)=>`<tr><td style="font-weight:900">${esc(t[1])}</td><td class="c">…<b>+ig${i+1}</b>@gmail.com</td><td class="c">…<b>+tt${i+1}</b>@gmail.com</td></tr>`).join('');
+const daily=[["15","分鐘","滑內容","只看自己主題的，看完整支"],["10","個起","按讚","只按真的喜歡的"],["3","個起","收藏","好題材留著當參考"],["3","則起","留言","像真人隨手打一句，慢慢加到 10 則"],["5","個起","追蹤","同主題做得好的帳號"],["2","個詞","搜尋","用自己主題的關鍵字"]];
+$('#daily').innerHTML=daily.map(d=>`<div class="dy"><div class="n">${esc(d[0])}<small>${esc(d[1])}</small></div><div class="t">${esc(d[2])}</div><div class="s">${esc(d[3])}</div></div>`).join('');
+const days=[["1","開號","開號、填資料、互相追蹤，每個平台刷 15 分鐘","發任何東西"],["2","只看","每天固定動作，開始按讚、收藏","發文、留言"],["3","留言","開始留 2～3 則真人感留言","發影片"],["4","第一篇","發一張生活照或自我介紹","提產品、放連結"],["5","短片","發一支簡單短片，拍日常不用剪","放產品"],["6","主題","發一支跟自己主題有關的短片","放產品"],["7","帶產品","發一篇，可以自然帶到倍鮮一次","硬廣告、購物連結"],["8","正式","照 5 份工作規則，每天正式發片","—"]];
+$('#ladder').innerHTML=days.map((d,i)=>`<button class="rung" style="height:${30+i*10}%" aria-pressed="${i==0}" data-i="${i}"><span class="d">第${esc(d[0])}天</span><span class="w">${esc(d[1])}</span></button>`).join('');
+const showD=i=>{document.querySelectorAll('.rung').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#dshow').innerHTML=`<div><b>第 ${esc(days[i][0])} 天要做</b>${esc(days[i][2])}</div><div class="no"><b>先不要</b>${esc(days[i][3])}</div>`;};
+document.querySelectorAll('.rung').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();showD(+b.dataset.i)}));showD(0);
+const xs=["一天追蹤幾十人、按幾十個讚","4 個號互相狂按讚、狂留言","發廣告、放連結、私訊推銷","同一支手機一直切換帳號","名稱、頭像改來改去","買粉、買讚、用刷量工具","開 VPN 登入","密碼傳到 LINE 群組"];
+$('#xs').innerHTML=xs.map(t=>`<li>${esc(t)}</li>`).join('');
+const ans=["x 110～970、y 285～1635","二選一：開著就不手動發 FB；關掉就手動發 FB","10 則，每則隔幾分鐘","不判斷，請他問醫生或藥師","1 個","不行，魚油不在可講功能清單，算醫療效能","營養素功能寫成產品功效；改成「維生素 B1 有助於維持能量正常代謝」","60 萬～500 萬","放大確認輸入框內容，剪貼簿可能被蓋掉"];
+$('#ans').innerHTML=ans.map(t=>`<li>${esc(t)}</li>`).join('');
+$('#rv').addEventListener('click',e=>{e.stopPropagation();$('#ans').classList.toggle('on')});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async e=>{e.stopPropagation();const el=document.getElementById(b.dataset.t);try{await navigator.clipboard.writeText(el.textContent);b.textContent='已複製'}catch(err){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已選取，按 Ctrl+C'}setTimeout(()=>b.textContent='複製',2200)}));
+const slides=[...document.querySelectorAll('.slide')],N=slides.length;
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(N-1,i));slides.forEach((s,j)=>s.classList.toggle('on',j==cur));$('#cnt').textContent=(cur+1)+' / '+N;$('#bar').style.width=((cur+1)/N*100)+'%';try{history.replaceState(null,'','#p'+(cur+1))}catch(e){}};
+const fit=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);$('#stage').style.transform=`scale(${s})`};
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key=='Home')go(0);else if(e.key=='End')go(N-1)});
+$('#nx').addEventListener('click',()=>go(cur+1));$('#pv').addEventListener('click',()=>go(cur-1));
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+const m=/^#p(\d+)$/.exec(location.hash);go(m?+m[1]-1:0);
 }
 </script>
 </body>
